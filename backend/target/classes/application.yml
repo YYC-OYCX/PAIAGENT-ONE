@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: paiagent-one
+  datasource:
+    url: jdbc:h2:file:./data/paiagent;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# LLM Provider API Keys (configure your own keys)
+llm:
+  openai:
+    api-key: ${OPENAI_API_KEY:sk-placeholder}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY:sk-placeholder}
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com/v1}
+  qwen:
+    api-key: ${QWEN_API_KEY:sk-placeholder}
+    base-url: ${QWEN_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+
+# TTS Configuration
+tts:
+  provider: mock
+  openai:
+    api-key: ${TTS_OPENAI_API_KEY:sk-placeholder}
+    base-url: ${TTS_OPENAI_BASE_URL:https://api.openai.com/v1}
